@@ -74,7 +74,8 @@ export const useStarknet = () => {
   return {
     isConnected: walletState.isConnected,
     address: walletState.address,
-    balance: walletState.balance,
+    usdcBalance: walletState.usdcBalance,
+    usdtBalance: walletState.usdtBalance,
     error: walletState.error,
     isConnecting,
     connect,

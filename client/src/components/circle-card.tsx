@@ -85,12 +85,12 @@ export function CircleCard({ circle, className = "" }: CircleCardProps) {
             <p className="text-muted-foreground text-xs mb-1">
               {circle.frequency.charAt(0).toUpperCase() + circle.frequency.slice(1)}
             </p>
-            <p className="font-semibold">{circle.contributionAmount} STRK</p>
+            <p className="font-semibold">${circle.contributionAmount} {circle.currency || 'USDC'}</p>
           </div>
           <div className="text-center">
             <p className="text-muted-foreground text-xs mb-1">Pool Size</p>
             <p className="font-semibold">
-              {(parseFloat(circle.contributionAmount) * (circle.currentMembers || 1)).toFixed(2)} STRK
+              ${(parseFloat(circle.contributionAmount) * (circle.currentMembers || 1)).toFixed(2)}
             </p>
           </div>
           <div className="text-center">

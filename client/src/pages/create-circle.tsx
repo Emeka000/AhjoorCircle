@@ -20,6 +20,7 @@ import { z } from "zod";
 
 const createCircleSchema = insertCircleSchema.extend({
   contributionAmount: z.string().min(1, "Contribution amount is required"),
+  currency: z.enum(["USDC", "USDT"]).default("USDC"),
   maxMembers: z.string().min(1, "Max members is required"),
 });
 
@@ -38,6 +39,7 @@ export default function CreateCircle() {
       name: "",
       description: "",
       contributionAmount: "",
+      currency: "USDC",
       frequency: "monthly",
       maxMembers: "",
       isPublic: true,
@@ -167,12 +169,37 @@ export default function CreateCircle() {
                     name="contributionAmount"
                     render={({ field }) => (
                       <FormItem>
-                        <FormLabel>Contribution Amount (STRK)</FormLabel>
+                        <FormLabel>Contribution Amount (USD)</FormLabel>
                         <FormControl>
-                          <Input type="number" step="1" placeholder="500" {...field} />
+                          <Input type="number" step="0.01" placeholder="500.00" {...field} />
                         </FormControl>
                         <FormDescription>
-                          Amount in STRK tokens each member contributes per period
+                          Amount in USD stablecoin each member contributes per period
+                        </FormDescription>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+
+                  <FormField
+                    control={form.control}
+                    name="currency"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel>Stablecoin</FormLabel>
+                        <Select value={field.value} onValueChange={field.onChange}>
+                          <FormControl>
+                            <SelectTrigger>
+                              <SelectValue placeholder="Select stablecoin" />
+                            </SelectTrigger>
+                          </FormControl>
+                          <SelectContent>
+                            <SelectItem value="USDC">USDC</SelectItem>
+                            <SelectItem value="USDT">USDT</SelectItem>
+                          </SelectContent>
+                        </Select>
+                        <FormDescription>
+                          Choose your preferred stablecoin for contributions
                         </FormDescription>
                         <FormMessage />
                       </FormItem>

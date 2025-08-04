@@ -12,7 +12,7 @@ export function Header() {
     queryKey: ["/api/user", mockAddress],
   });
   
-  const { isConnected, address, balance, isConnecting, connect, disconnect } = useStarknet();
+  const { isConnected, address, usdcBalance, usdtBalance, isConnecting, connect, disconnect } = useStarknet();
 
   return (
     <header className="border-b border-border bg-card/50 backdrop-blur-xl sticky top-0 z-50">
@@ -57,7 +57,7 @@ export function Header() {
                     {address ? `${address.slice(0, 6)}...${address.slice(-4)}` : 'Connected'}
                   </p>
                   <p className="text-xs text-muted-foreground">
-                    Balance: <span>{balance} STRK</span>
+                    USDC: <span>${usdcBalance}</span> | USDT: <span>${usdtBalance}</span>
                   </p>
                 </div>
                 <Button 

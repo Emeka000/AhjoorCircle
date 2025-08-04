@@ -7,7 +7,7 @@ export const users = pgTable("users", {
   id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
   address: text("address").notNull().unique(), // Starknet address
   username: text("username"),
-  balance: decimal("balance", { precision: 18, scale: 8 }).default("0"), // STRK balance
+  balance: decimal("balance", { precision: 18, scale: 2 }).default("0"), // USD balance
   createdAt: timestamp("created_at").defaultNow(),
 });
 
@@ -15,7 +15,8 @@ export const circles = pgTable("circles", {
   id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
   name: text("name").notNull(),
   description: text("description"),
-  contributionAmount: decimal("contribution_amount", { precision: 18, scale: 8 }).notNull(), // Amount in STRK
+  contributionAmount: decimal("contribution_amount", { precision: 18, scale: 2 }).notNull(), // Amount in USD
+  currency: text("currency").notNull().default("USDC"), // 'USDC' or 'USDT'
   frequency: text("frequency").notNull(), // 'weekly', 'monthly', 'bi-weekly'
   maxMembers: integer("max_members").notNull(),
   currentMembers: integer("current_members").default(0),
@@ -41,7 +42,7 @@ export const contributions = pgTable("contributions", {
   id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
   circleId: varchar("circle_id").references(() => circles.id).notNull(),
   userId: varchar("user_id").references(() => users.id).notNull(),
-  amount: decimal("amount", { precision: 18, scale: 8 }).notNull(),
+  amount: decimal("amount", { precision: 18, scale: 2 }).notNull(),
   round: integer("round").notNull(),
   transactionHash: text("transaction_hash"),
   createdAt: timestamp("created_at").defaultNow(),
@@ -51,7 +52,7 @@ export const payouts = pgTable("payouts", {
   id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
   circleId: varchar("circle_id").references(() => circles.id).notNull(),
   recipientId: varchar("recipient_id").references(() => users.id).notNull(),
-  amount: decimal("amount", { precision: 18, scale: 8 }).notNull(),
+  amount: decimal("amount", { precision: 18, scale: 2 }).notNull(),
   round: integer("round").notNull(),
   transactionHash: text("transaction_hash"),
   createdAt: timestamp("created_at").defaultNow(),

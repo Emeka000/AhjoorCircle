@@ -60,18 +60,19 @@ export class MemStorage implements IStorage {
     const user: User = {
       id: "user1",
       address: "0x02cdAb749380950e7a7c0deFf5ea8eDD716fEb3a2952aDd4E5659655077B8510",
-      username: "StarknetSaver",
-      balance: "1250.75",
+      username: "StableSaver",
+      balance: "5000.00",
       createdAt: new Date(),
     };
     this.users.set(user.id, user);
 
-    // Create mock circles with STRK amounts
+    // Create mock circles with USDC amounts
     const circle1: Circle = {
       id: "circle1",
-      name: "Starknet DeFi Circle",
-      description: "Monthly savings for Starknet ecosystem builders",
-      contributionAmount: "500.0",
+      name: "DeFi Builders USDC Circle",
+      description: "Monthly stablecoin savings for DeFi ecosystem builders",
+      contributionAmount: "500.00",
+      currency: "USDC",
       frequency: "monthly",
       maxMembers: 10,
       currentMembers: 8,
@@ -86,9 +87,10 @@ export class MemStorage implements IStorage {
 
     const circle2: Circle = {
       id: "circle2",
-      name: "Cairo Developers",
-      description: "Weekly savings for Cairo smart contract developers",
-      contributionAmount: "200.0",
+      name: "Cairo Developers USDT",
+      description: "Weekly stablecoin savings for Cairo smart contract developers",
+      contributionAmount: "200.00",
+      currency: "USDT",
       frequency: "weekly",
       maxMembers: 12,
       currentMembers: 12,
