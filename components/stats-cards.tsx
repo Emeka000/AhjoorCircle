@@ -1,0 +1,71 @@
+'use client'
+
+import { Card, CardContent } from "@/components/ui/card";
+import { Users, DollarSign, TrendingUp, CheckCircle } from "lucide-react";
+
+interface StatsCardsProps {
+  stats: {
+    activeCircles: number;
+    totalSaved: string;
+    nextPayout: string;
+  };
+}
+
+const mockUserId = "user1";
+
+export function StatsCards({ stats }: StatsCardsProps) {
+
+  const statCards = [
+    {
+      title: "Active Circles",
+      value: stats?.activeCircles || 0,
+      change: "+12%",
+      icon: Users,
+      color: "bg-gradient-purple",
+      borderColor: "hover:border-primary/50",
+    },
+    {
+      title: "Total Saved",
+      value: `$${stats?.totalSaved || "0"}`,
+      change: "+5.2%",
+      icon: DollarSign,
+      color: "bg-cyan-500",
+      borderColor: "hover:border-cyan-500/50",
+    },
+    {
+      title: "Next Payout",
+      value: `$${stats?.nextPayout || "0"}`,
+      change: "↗",
+      icon: TrendingUp,
+      color: "bg-yellow-500",
+      borderColor: "hover:border-yellow-500/50",
+    },
+    {
+      title: "Completed",
+      value: stats?.completedCircles || 0,
+      change: "100%",
+      icon: CheckCircle,
+      color: "bg-emerald-500",
+      borderColor: "hover:border-emerald-500/50",
+    },
+  ];
+
+  return (
+    <div className="grid grid-cols-1 md:grid-cols-4 gap-6 mb-12">
+      {statCards.map((stat, index) => (
+        <Card key={stat.title} className={`bg-gradient-glass backdrop-blur-sm border-border/50 ${stat.borderColor} transition-all hover:scale-105 animate-slideInUp`} style={{ animationDelay: `${index * 0.1}s` }}>
+          <CardContent className="p-6">
+            <div className="flex items-center justify-between mb-4">
+              <div className={`w-12 h-12 ${stat.color} rounded-xl flex items-center justify-center`}>
+                <stat.icon className="w-6 h-6 text-white" />
+              </div>
+              <span className="text-green-400 text-sm font-medium">{stat.change}</span>
+            </div>
+            <h3 className="text-2xl font-bold mb-1">{stat.value}</h3>
+            <p className="text-muted-foreground">{stat.title}</p>
+          </CardContent>
+        </Card>
+      ))}
+    </div>
+  );
+}

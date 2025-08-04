@@ -9,19 +9,19 @@ Preferred communication style: Simple, everyday language.
 # System Architecture
 
 ## Frontend Architecture
-- **Framework**: React 18 with TypeScript in strict mode
-- **Routing**: Wouter for lightweight client-side routing
+- **Framework**: Next.js 15 with React 18 and TypeScript in strict mode
+- **Routing**: Next.js App Router with file-based routing system
 - **State Management**: TanStack Query (React Query) for server state management
 - **UI Framework**: Radix UI primitives with shadcn/ui components
 - **Styling**: Tailwind CSS with custom design system featuring dark mode support
-- **Build Tool**: Vite with custom configuration for development and production builds
+- **Build Tool**: Next.js with automatic optimization and hot module replacement
 
 ## Backend Architecture
-- **Runtime**: Node.js with Express.js framework
+- **Runtime**: Next.js API Routes with Node.js runtime
 - **Language**: TypeScript with ES modules
-- **API Design**: RESTful API structure with route-based organization
-- **Development Server**: Custom Vite integration for hot module replacement
-- **Error Handling**: Centralized error middleware with status code management
+- **API Design**: RESTful API structure with Next.js App Router API routes
+- **Development Server**: Next.js development server with hot module replacement
+- **Error Handling**: Next.js built-in error handling with custom error boundaries
 
 ## Data Storage Solutions
 - **ORM**: Drizzle ORM for type-safe database operations
