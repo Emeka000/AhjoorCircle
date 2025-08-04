@@ -109,7 +109,7 @@ export default function CreateCircle() {
                       <FormItem>
                         <FormLabel>Circle Name</FormLabel>
                         <FormControl>
-                          <Input placeholder="e.g., DeFi Savers Circle" {...field} />
+                          <Input placeholder="e.g., Starknet Builders Circle" {...field} />
                         </FormControl>
                         <FormDescription>
                           Choose a memorable name for your circle
@@ -147,11 +147,14 @@ export default function CreateCircle() {
                         <Textarea 
                           placeholder="Describe the purpose and goals of your savings circle..."
                           rows={3}
-                          {...field} 
+                          value={field.value || ''}
+                          onChange={field.onChange}
+                          onBlur={field.onBlur}
+                          name={field.name}
                         />
                       </FormControl>
                       <FormDescription>
-                        Help potential members understand your circle's objectives
+                        Help potential members understand your Starknet savings circle objectives
                       </FormDescription>
                       <FormMessage />
                     </FormItem>
@@ -164,12 +167,12 @@ export default function CreateCircle() {
                     name="contributionAmount"
                     render={({ field }) => (
                       <FormItem>
-                        <FormLabel>Contribution Amount (ETH)</FormLabel>
+                        <FormLabel>Contribution Amount (STRK)</FormLabel>
                         <FormControl>
-                          <Input type="number" step="0.01" placeholder="0.5" {...field} />
+                          <Input type="number" step="1" placeholder="500" {...field} />
                         </FormControl>
                         <FormDescription>
-                          Amount each member contributes per period
+                          Amount in STRK tokens each member contributes per period
                         </FormDescription>
                         <FormMessage />
                       </FormItem>
@@ -216,7 +219,7 @@ export default function CreateCircle() {
                       </div>
                       <FormControl>
                         <Switch
-                          checked={field.value}
+                          checked={field.value || false}
                           onCheckedChange={field.onChange}
                         />
                       </FormControl>

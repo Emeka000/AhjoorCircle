@@ -11,14 +11,14 @@ interface CircleCardProps {
 
 export function CircleCard({ circle, className = "" }: CircleCardProps) {
   const getStatusColor = (circle: CircleWithMembers) => {
-    if (circle.userMember?.position === circle.currentRound + 1) {
+    if (circle.userMember?.position === (circle.currentRound || 1) + 1) {
       return "text-yellow-400";
     }
     return circle.isActive ? "text-green-400" : "text-muted-foreground";
   };
 
   const getStatusText = (circle: CircleWithMembers) => {
-    if (circle.userMember?.position === circle.currentRound + 1) {
+    if (circle.userMember?.position === (circle.currentRound || 1) + 1) {
       return "Your Turn!";
     }
     return circle.isActive ? "Active" : "Completed";
@@ -85,19 +85,19 @@ export function CircleCard({ circle, className = "" }: CircleCardProps) {
             <p className="text-muted-foreground text-xs mb-1">
               {circle.frequency.charAt(0).toUpperCase() + circle.frequency.slice(1)}
             </p>
-            <p className="font-semibold">{circle.contributionAmount} ETH</p>
+            <p className="font-semibold">{circle.contributionAmount} STRK</p>
           </div>
           <div className="text-center">
             <p className="text-muted-foreground text-xs mb-1">Pool Size</p>
             <p className="font-semibold">
-              {(parseFloat(circle.contributionAmount) * circle.currentMembers).toFixed(2)} ETH
+              {(parseFloat(circle.contributionAmount) * (circle.currentMembers || 1)).toFixed(2)} STRK
             </p>
           </div>
           <div className="text-center">
             <p className="text-muted-foreground text-xs mb-1">
-              {circle.userMember?.position === circle.currentRound + 1 ? "Payout" : "Next Draw"}
+              {circle.userMember?.position === (circle.currentRound || 1) + 1 ? "Payout" : "Next Draw"}
             </p>
-            <p className={`font-semibold ${circle.userMember?.position === circle.currentRound + 1 ? "text-yellow-400" : "text-cyan-400"}`}>
+            <p className={`font-semibold ${circle.userMember?.position === (circle.currentRound || 1) + 1 ? "text-yellow-400" : "text-cyan-400"}`}>
               {circle.nextPayoutDays} days
             </p>
           </div>
@@ -107,17 +107,17 @@ export function CircleCard({ circle, className = "" }: CircleCardProps) {
           <Link href={`/circle/${circle.id}`} className="flex-1">
             <Button 
               variant="outline" 
-              className={`w-full ${circle.userMember?.position === circle.currentRound + 1 
+              className={`w-full ${circle.userMember?.position === (circle.currentRound || 1) + 1 
                 ? "bg-yellow-500/20 hover:bg-yellow-500/30 border-yellow-500/50" 
                 : "bg-primary/20 hover:bg-primary/30 border-primary/50"
               }`}
               size="sm"
             >
-              {circle.userMember?.position === circle.currentRound + 1 ? "Claim Payout" : "View Details"}
+              {circle.userMember?.position === (circle.currentRound || 1) + 1 ? "Claim Payout" : "View Details"}
             </Button>
           </Link>
           <Button variant="secondary" size="sm" className="px-4">
-            {circle.userMember?.position === circle.currentRound + 1 ? "Details" : "Make Payment"}
+            {circle.userMember?.position === (circle.currentRound || 1) + 1 ? "Details" : "Make Payment"}
           </Button>
         </div>
       </CardContent>

@@ -17,7 +17,7 @@ export default function CircleDetails() {
 
   const { data: circle, isLoading } = useQuery({
     queryKey: ["/api/circle", circleId],
-    queryParams: { userId: mockUserId },
+    enabled: !!circleId,
   });
 
   if (isLoading) {
@@ -70,8 +70,8 @@ export default function CircleDetails() {
       .slice(0, 2);
   };
 
-  const isUserTurn = circle.userMember?.position === circle.currentRound + 1;
-  const poolSize = parseFloat(circle.contributionAmount) * circle.currentMembers;
+  const isUserTurn = circle ? circle.userMember?.position === (circle.currentRound || 1) + 1 : false;
+  const poolSize = circle ? parseFloat(circle.contributionAmount) * (circle.currentMembers || 1) : 0;
 
   return (
     <div className="min-h-screen bg-background text-foreground">
@@ -89,24 +89,24 @@ export default function CircleDetails() {
           <div className="flex items-center space-x-4 mb-4">
             <div className="w-16 h-16 bg-gradient-purple rounded-2xl flex items-center justify-center">
               <span className="text-white font-bold text-xl">
-                {getInitials(circle.name)}
+                {circle ? getInitials(circle.name) : 'C'}
               </span>
             </div>
             <div>
-              <h1 className="text-3xl font-bold">{circle.name}</h1>
-              <p className="text-muted-foreground">{circle.description}</p>
+              <h1 className="text-3xl font-bold">{circle?.name || 'Loading...'}</h1>
+              <p className="text-muted-foreground">{circle?.description || ''}</p>
             </div>
           </div>
 
           <div className="flex flex-wrap gap-3">
-            <Badge variant={circle.isActive ? "default" : "secondary"} className="bg-gradient-purple">
-              {circle.isActive ? "Active" : "Completed"}
+            <Badge variant={circle?.isActive ? "default" : "secondary"} className="bg-gradient-purple">
+              {circle?.isActive ? "Active" : "Completed"}
             </Badge>
             <Badge variant="outline">
-              {circle.frequency.charAt(0).toUpperCase() + circle.frequency.slice(1)}
+              {circle?.frequency ? circle.frequency.charAt(0).toUpperCase() + circle.frequency.slice(1) : 'Monthly'}
             </Badge>
             <Badge variant="outline">
-              {circle.currentMembers}/{circle.maxMembers} Members
+              {circle?.currentMembers || 0}/{circle?.maxMembers || 0} Members
             </Badge>
             {isUserTurn && (
               <Badge className="bg-yellow-500 text-black">
@@ -127,32 +127,32 @@ export default function CircleDetails() {
               <CardContent>
                 <div className="mb-4">
                   <div className="flex justify-between text-sm mb-2">
-                    <span>Round {circle.currentRound} of {circle.totalRounds}</span>
-                    <span>{Math.round(circle.progress)}% Complete</span>
+                    <span>Round {circle?.currentRound || 1} of {circle?.totalRounds || 1}</span>
+                    <span>{circle ? Math.round(circle.progress) : 0}% Complete</span>
                   </div>
-                  <Progress value={circle.progress} className="h-3" />
+                  <Progress value={circle?.progress || 0} className="h-3" />
                 </div>
 
                 <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
                   <div className="text-center p-4 bg-secondary/50 rounded-xl">
                     <DollarSign className="w-6 h-6 mx-auto mb-2 text-primary" />
                     <p className="text-xs text-muted-foreground mb-1">Pool Size</p>
-                    <p className="font-semibold">{poolSize.toFixed(2)} ETH</p>
+                    <p className="font-semibold">{circle ? (parseFloat(circle.contributionAmount) * (circle.currentMembers || 1)).toFixed(2) : '0'} STRK</p>
                   </div>
                   <div className="text-center p-4 bg-secondary/50 rounded-xl">
                     <Calendar className="w-6 h-6 mx-auto mb-2 text-cyan-400" />
                     <p className="text-xs text-muted-foreground mb-1">Next Payout</p>
-                    <p className="font-semibold">{circle.nextPayoutDays} days</p>
+                    <p className="font-semibold">{circle?.nextPayoutDays || 0} days</p>
                   </div>
                   <div className="text-center p-4 bg-secondary/50 rounded-xl">
                     <TrendingUp className="w-6 h-6 mx-auto mb-2 text-emerald-400" />
                     <p className="text-xs text-muted-foreground mb-1">Contribution</p>
-                    <p className="font-semibold">{circle.contributionAmount} ETH</p>
+                    <p className="font-semibold">{circle?.contributionAmount || '0'} STRK</p>
                   </div>
                   <div className="text-center p-4 bg-secondary/50 rounded-xl">
                     <Users className="w-6 h-6 mx-auto mb-2 text-yellow-400" />
                     <p className="text-xs text-muted-foreground mb-1">Your Position</p>
-                    <p className="font-semibold">#{circle.userMember?.position || "N/A"}</p>
+                    <p className="font-semibold">#{circle?.userMember?.position || "N/A"}</p>
                   </div>
                 </div>
 
@@ -160,7 +160,7 @@ export default function CircleDetails() {
                   <div className="mt-6 p-4 bg-yellow-500/10 border border-yellow-500/30 rounded-xl">
                     <h4 className="font-semibold text-yellow-400 mb-2">🎉 It's Your Turn!</h4>
                     <p className="text-sm text-muted-foreground mb-4">
-                      You're next in line to receive the pool payout of {poolSize.toFixed(2)} ETH.
+                      You're next in line to receive the pool payout of {circle ? (parseFloat(circle.contributionAmount) * (circle.currentMembers || 1)).toFixed(2) : '0'} STRK.
                     </p>
                     <Button className="bg-yellow-500 text-black hover:bg-yellow-400">
                       Claim Payout
@@ -177,11 +177,11 @@ export default function CircleDetails() {
               </CardHeader>
               <CardContent>
                 <div className="space-y-3">
-                  {circle.members.map((member, index) => (
+                  {circle && circle.members && circle.members.map((member, index) => (
                     <div
                       key={member.id}
                       className={`flex items-center justify-between p-3 rounded-lg ${
-                        member.position === circle.currentRound + 1
+                        member.position === (circle.currentRound || 1) + 1
                           ? "bg-yellow-500/20 border border-yellow-500/50"
                           : member.hasReceived
                           ? "bg-emerald-500/20 border border-emerald-500/50"
@@ -206,13 +206,13 @@ export default function CircleDetails() {
                       <div className="text-right">
                         <p className="font-semibold">Position #{member.position}</p>
                         <div className="flex items-center space-x-2">
-                          {member.position === circle.currentRound + 1 && (
+                          {member.position === (circle.currentRound || 1) + 1 && (
                             <Badge className="bg-yellow-500 text-black text-xs">Next</Badge>
                           )}
                           {member.hasReceived && (
                             <Badge className="bg-emerald-500 text-xs">Received</Badge>
                           )}
-                          {member.position < circle.currentRound && !member.hasReceived && (
+                          {member.position < (circle.currentRound || 1) && !member.hasReceived && (
                             <Badge variant="secondary" className="text-xs">Pending</Badge>
                           )}
                         </div>
@@ -257,20 +257,20 @@ export default function CircleDetails() {
               <CardContent className="space-y-4">
                 <div>
                   <p className="text-sm text-muted-foreground">Created by</p>
-                  <p className="font-medium">{circle.creator.username || "Anonymous"}</p>
+                  <p className="font-medium">{circle?.creator?.username || "Anonymous"}</p>
                 </div>
                 <div>
                   <p className="text-sm text-muted-foreground">Created on</p>
-                  <p className="font-medium">{new Date(circle.createdAt).toLocaleDateString()}</p>
+                  <p className="font-medium">{circle?.createdAt ? new Date(circle.createdAt).toLocaleDateString() : 'N/A'}</p>
                 </div>
                 <div>
                   <p className="text-sm text-muted-foreground">Visibility</p>
-                  <p className="font-medium">{circle.isPublic ? "Public" : "Private"}</p>
+                  <p className="font-medium">{circle?.isPublic ? "Public" : "Private"}</p>
                 </div>
                 <div>
                   <p className="text-sm text-muted-foreground">Next Payout Date</p>
                   <p className="font-medium">
-                    {circle.nextPayoutDate ? new Date(circle.nextPayoutDate).toLocaleDateString() : "TBD"}
+                    {circle?.nextPayoutDate ? new Date(circle.nextPayoutDate).toLocaleDateString() : "TBD"}
                   </p>
                 </div>
               </CardContent>

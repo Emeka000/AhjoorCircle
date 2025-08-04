@@ -81,13 +81,13 @@ export function TrendingCircles() {
     );
   }
 
-  // Mock trending circles for demonstration
+  // Mock trending circles for Starknet
   const mockTrendingCircles: CircleWithMembers[] = [
     {
       id: "trending1",
-      name: "DeFi Traders",
-      description: "Monthly circle for DeFi enthusiasts",
-      contributionAmount: "1.0",
+      name: "Starknet Validators",
+      description: "Monthly circle for network validators",
+      contributionAmount: "1000.0",
       frequency: "monthly",
       maxMembers: 10,
       currentMembers: 6,
@@ -98,16 +98,16 @@ export function TrendingCircles() {
       creatorId: "creator1",
       createdAt: new Date(),
       nextPayoutDate: new Date(),
-      creator: { id: "creator1", address: "0x123", username: "Creator", balance: "0", createdAt: new Date() },
+      creator: { id: "creator1", address: "0x01234", username: "ValidatorPro", balance: "5000", createdAt: new Date() },
       members: [],
       progress: 10,
       nextPayoutDays: 30,
     },
     {
       id: "trending2",
-      name: "NFT Builders",
-      description: "Weekly circle for NFT creators",
-      contributionAmount: "0.3",
+      name: "Cairo Guild",
+      description: "Weekly circle for Cairo developers",
+      contributionAmount: "300.0",
       frequency: "weekly",
       maxMembers: 8,
       currentMembers: 4,
@@ -118,16 +118,16 @@ export function TrendingCircles() {
       creatorId: "creator2",
       createdAt: new Date(),
       nextPayoutDate: new Date(),
-      creator: { id: "creator2", address: "0x456", username: "Creator2", balance: "0", createdAt: new Date() },
+      creator: { id: "creator2", address: "0x05678", username: "CairoDev", balance: "2500", createdAt: new Date() },
       members: [],
       progress: 12,
       nextPayoutDays: 7,
     },
     {
       id: "trending3",
-      name: "Startup Circle",
-      description: "Bi-weekly circle for entrepreneurs",
-      contributionAmount: "0.7",
+      name: "L2 Builders",
+      description: "Bi-weekly circle for L2 entrepreneurs",
+      contributionAmount: "750.0",
       frequency: "bi-weekly",
       maxMembers: 12,
       currentMembers: 9,
@@ -138,7 +138,7 @@ export function TrendingCircles() {
       creatorId: "creator3",
       createdAt: new Date(),
       nextPayoutDate: new Date(),
-      creator: { id: "creator3", address: "0x789", username: "Creator3", balance: "0", createdAt: new Date() },
+      creator: { id: "creator3", address: "0x09876", username: "L2Builder", balance: "8000", createdAt: new Date() },
       members: [],
       progress: 8,
       nextPayoutDays: 14,
@@ -172,7 +172,7 @@ export function TrendingCircles() {
             </div>
             <div className="flex items-center space-x-4">
               <div className="text-right">
-                <p className="font-semibold">{circle.contributionAmount} ETH</p>
+                <p className="font-semibold">{circle.contributionAmount} STRK</p>
                 <p className="text-xs text-muted-foreground">per {circle.frequency === "bi-weekly" ? "2 weeks" : circle.frequency.slice(0, -2)}</p>
               </div>
               <Button

@@ -1,14 +1,18 @@
 import { Link } from "wouter";
 import { useQuery } from "@tanstack/react-query";
 import { Button } from "@/components/ui/button";
-import { DollarSign } from "lucide-react";
+import { DollarSign, Wallet } from "lucide-react";
+import { useStarknet } from "@/hooks/use-starknet";
+import { ThemeToggle } from "@/components/theme-toggle";
 
-const mockAddress = "0x742d35Cc6634C0532925a3b8D8Cf434dd31e45Bc";
+const mockAddress = "0x02cdAb749380950e7a7c0deFf5ea8eDD716fEb3a2952aDd4E5659655077B8510";
 
 export function Header() {
   const { data: user } = useQuery({
     queryKey: ["/api/user", mockAddress],
   });
+  
+  const { isConnected, address, balance, isConnecting, connect, disconnect } = useStarknet();
 
   return (
     <header className="border-b border-border bg-card/50 backdrop-blur-xl sticky top-0 z-50">
@@ -43,19 +47,38 @@ export function Header() {
             </Link>
           </nav>
 
-          {/* Wallet Connection */}
-          <div className="flex items-center space-x-4">
-            <div className="hidden sm:block text-right">
-              <p className="text-sm text-foreground">
-                {user?.address.slice(0, 6)}...{user?.address.slice(-4)}
-              </p>
-              <p className="text-xs text-muted-foreground">
-                Balance: <span>{user?.balance} ETH</span>
-              </p>
-            </div>
-            <Button className="bg-gradient-purple hover:scale-105 transition-transform">
-              Connected
-            </Button>
+          {/* Actions */}
+          <div className="flex items-center space-x-3">
+            <ThemeToggle />
+            {isConnected ? (
+              <>
+                <div className="hidden sm:block text-right">
+                  <p className="text-sm text-foreground">
+                    {address ? `${address.slice(0, 6)}...${address.slice(-4)}` : 'Connected'}
+                  </p>
+                  <p className="text-xs text-muted-foreground">
+                    Balance: <span>{balance} STRK</span>
+                  </p>
+                </div>
+                <Button 
+                  onClick={disconnect}
+                  variant="outline"
+                  className="bg-gradient-purple hover:scale-105 transition-transform"
+                >
+                  <Wallet className="w-4 h-4 mr-2" />
+                  Connected
+                </Button>
+              </>
+            ) : (
+              <Button 
+                onClick={connect}
+                disabled={isConnecting}
+                className="bg-gradient-purple hover:scale-105 transition-transform"
+              >
+                <Wallet className="w-4 h-4 mr-2" />
+                {isConnecting ? "Connecting..." : "Connect Wallet"}
+              </Button>
+            )}
           </div>
         </div>
       </div>

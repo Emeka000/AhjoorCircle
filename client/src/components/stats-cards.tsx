@@ -39,7 +39,7 @@ export function StatsCards() {
     },
     {
       title: "Total Saved",
-      value: `${stats?.totalSaved || "0"} ETH`,
+      value: `${stats?.totalSaved || "0"} STRK`,
       change: "+5.2%",
       icon: DollarSign,
       color: "bg-cyan-500",
@@ -47,7 +47,7 @@ export function StatsCards() {
     },
     {
       title: "Next Payout",
-      value: `${stats?.nextPayout || "0"} ETH`,
+      value: `${stats?.nextPayout || "0"} STRK`,
       change: "↗",
       icon: TrendingUp,
       color: "bg-yellow-500",

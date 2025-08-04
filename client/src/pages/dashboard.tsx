@@ -26,7 +26,7 @@ export default function Dashboard() {
             <span className="block text-gradient-purple">Together</span>
           </h2>
           <p className="text-xl text-muted-foreground max-w-2xl mx-auto mb-8">
-            Join decentralized savings circles and achieve your financial goals with trusted community members.
+            Join decentralized savings circles on Starknet and achieve your financial goals with trusted community members.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Link href="/create">
@@ -89,12 +89,11 @@ export default function Dashboard() {
             </div>
           ) : (
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-              {userCircles?.map((circle, index) => (
+              {userCircles && userCircles.map((circle, index) => (
                 <CircleCard
                   key={circle.id}
                   circle={circle}
                   className={`animate-slideInUp`}
-                  style={{ animationDelay: `${index * 0.1}s` } as any}
                 />
               ))}
             </div>
@@ -121,7 +120,7 @@ export default function Dashboard() {
                 </div>
                 <span className="text-lg font-bold">Ahjoor</span>
               </div>
-              <p className="text-muted-foreground text-sm">Decentralized savings circles for the crypto community.</p>
+              <p className="text-muted-foreground text-sm">Decentralized savings circles powered by Starknet.</p>
             </div>
             
             <div>

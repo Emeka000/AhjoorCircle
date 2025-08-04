@@ -56,22 +56,22 @@ export class MemStorage implements IStorage {
   }
 
   private seedData() {
-    // Create mock user
+    // Create mock user with Starknet address
     const user: User = {
       id: "user1",
-      address: "0x742d35Cc6634C0532925a3b8D8Cf434dd31e45Bc",
-      username: "CryptoTrader",
-      balance: "2.45",
+      address: "0x02cdAb749380950e7a7c0deFf5ea8eDD716fEb3a2952aDd4E5659655077B8510",
+      username: "StarknetSaver",
+      balance: "1250.75",
       createdAt: new Date(),
     };
     this.users.set(user.id, user);
 
-    // Create mock circles
+    // Create mock circles with STRK amounts
     const circle1: Circle = {
       id: "circle1",
-      name: "Crypto Innovators Circle",
-      description: "Monthly savings for crypto enthusiasts",
-      contributionAmount: "0.5",
+      name: "Starknet DeFi Circle",
+      description: "Monthly savings for Starknet ecosystem builders",
+      contributionAmount: "500.0",
       frequency: "monthly",
       maxMembers: 10,
       currentMembers: 8,
@@ -86,9 +86,9 @@ export class MemStorage implements IStorage {
 
     const circle2: Circle = {
       id: "circle2",
-      name: "Future Savers",
-      description: "Weekly savings for future goals",
-      contributionAmount: "0.2",
+      name: "Cairo Developers",
+      description: "Weekly savings for Cairo smart contract developers",
+      contributionAmount: "200.0",
       frequency: "weekly",
       maxMembers: 12,
       currentMembers: 12,
@@ -139,6 +139,8 @@ export class MemStorage implements IStorage {
     const user: User = {
       ...insertUser,
       id: randomUUID(),
+      username: insertUser.username || null,
+      balance: insertUser.balance || null,
       createdAt: new Date(),
     };
     this.users.set(user.id, user);
@@ -165,7 +167,7 @@ export class MemStorage implements IStorage {
       .filter(member => member.user);
 
     const userMember = userId ? members.find(member => member.userId === userId) : undefined;
-    const progress = (circle.currentRound / circle.totalRounds!) * 100;
+    const progress = ((circle.currentRound || 1) / (circle.totalRounds || 1)) * 100;
     const nextPayoutDays = circle.nextPayoutDate ? 
       Math.ceil((circle.nextPayoutDate.getTime() - Date.now()) / (1000 * 60 * 60 * 24)) : 0;
 
@@ -196,7 +198,7 @@ export class MemStorage implements IStorage {
 
   async getPublicCircles(): Promise<CircleWithMembers[]> {
     const publicCircles = Array.from(this.circles.values())
-      .filter(circle => circle.isPublic && circle.currentMembers < circle.maxMembers);
+      .filter(circle => circle.isPublic && (circle.currentMembers || 0) < circle.maxMembers);
 
     const circles: CircleWithMembers[] = [];
     for (const circle of publicCircles) {
@@ -213,9 +215,12 @@ export class MemStorage implements IStorage {
     const circle: Circle = {
       ...insertCircle,
       id: randomUUID(),
+      description: insertCircle.description || null,
       currentMembers: 1,
       currentRound: 1,
       totalRounds: insertCircle.totalRounds || insertCircle.maxMembers,
+      isActive: insertCircle.isActive ?? true,
+      isPublic: insertCircle.isPublic ?? true,
       createdAt: new Date(),
       nextPayoutDate: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000), // 30 days from now
     };
@@ -256,6 +261,7 @@ export class MemStorage implements IStorage {
       ...insertMember,
       id: randomUUID(),
       position: existingMembers.length + 1,
+      hasReceived: insertMember.hasReceived ?? false,
       joinedAt: new Date(),
     };
 
@@ -282,6 +288,7 @@ export class MemStorage implements IStorage {
     const contribution: Contribution = {
       ...insertContribution,
       id: randomUUID(),
+      transactionHash: insertContribution.transactionHash || null,
       createdAt: new Date(),
     };
 
@@ -298,6 +305,7 @@ export class MemStorage implements IStorage {
     const payout: Payout = {
       ...insertPayout,
       id: randomUUID(),
+      transactionHash: insertPayout.transactionHash || null,
       createdAt: new Date(),
     };
 
@@ -315,12 +323,12 @@ export class MemStorage implements IStorage {
     const activeCircles = userCircles.filter(circle => circle.isActive).length;
     
     const totalSaved = userCircles
-      .reduce((sum, circle) => sum + parseFloat(circle.contributionAmount) * circle.currentRound, 0)
+      .reduce((sum, circle) => sum + parseFloat(circle.contributionAmount) * (circle.currentRound || 1), 0)
       .toFixed(2);
 
     const nextPayout = userCircles
-      .filter(circle => circle.userMember?.position === circle.currentRound + 1)
-      .reduce((sum, circle) => sum + parseFloat(circle.contributionAmount) * circle.currentMembers, 0)
+      .filter(circle => circle.userMember?.position === (circle.currentRound || 1) + 1)
+      .reduce((sum, circle) => sum + parseFloat(circle.contributionAmount) * (circle.currentMembers || 1), 0)
       .toFixed(2);
 
     const completedCircles = userCircles.filter(circle => !circle.isActive).length;

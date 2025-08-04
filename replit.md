@@ -1,6 +1,6 @@
 # Overview
 
-Ahjoor is a decentralized savings circle application built on a full-stack web architecture. The platform enables users to create and participate in savings circles (called "tontines" or "susu" in various cultures), where members contribute regularly to a shared pool and take turns receiving payouts. The application provides wallet integration for cryptocurrency-based savings, community-driven financial planning, and transparent circle management.
+Ahjoor is a decentralized savings circle application built on Starknet blockchain. The platform enables users to create and participate in savings circles (called "tontines" or "susu" in various cultures), where members contribute STRK tokens regularly to a shared pool and take turns receiving payouts. The application provides Starknet wallet integration, community-driven financial planning, and transparent circle management powered by Cairo smart contracts.
 
 # User Preferences
 
@@ -38,11 +38,15 @@ Preferred communication style: Simple, everyday language.
 - **Payouts**: Distribution records for circle completions
 
 ## Authentication and Authorization
-- **Wallet Integration**: Ethereum address-based user identification
+- **Starknet Wallet Integration**: Starknet address-based user identification using ArgentX/Braavos
 - **Session Management**: Express sessions with PostgreSQL session store
-- **No Traditional Auth**: Uses crypto wallet signatures for user verification
+- **Cairo Smart Contracts**: Uses Starknet wallet signatures for user verification
+- **STRK Token**: Primary currency for contributions and payouts
 
 ## External Dependencies
+- **Blockchain**: Starknet L2 network with Cairo smart contracts
+- **Starknet SDK**: starknet.js library for blockchain interactions
+- **Wallet Connection**: get-starknet-core for wallet integration
 - **Database**: Neon PostgreSQL serverless database
 - **UI Components**: Extensive Radix UI component library
 - **Development Tools**: Replit-specific tooling for cloud development

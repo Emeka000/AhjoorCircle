@@ -15,8 +15,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
       if (!user) {
         user = await storage.createUser({
           address,
-          username: `User_${address.slice(-4)}`,
-          balance: "2.45",
+          username: `StarknetUser_${address.slice(-4)}`,
+          balance: "1250.75",
         });
       }
       

@@ -5,9 +5,9 @@ import { z } from "zod";
 
 export const users = pgTable("users", {
   id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
-  address: text("address").notNull().unique(),
+  address: text("address").notNull().unique(), // Starknet address
   username: text("username"),
-  balance: decimal("balance", { precision: 18, scale: 8 }).default("0"),
+  balance: decimal("balance", { precision: 18, scale: 8 }).default("0"), // STRK balance
   createdAt: timestamp("created_at").defaultNow(),
 });
 
@@ -15,7 +15,7 @@ export const circles = pgTable("circles", {
   id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
   name: text("name").notNull(),
   description: text("description"),
-  contributionAmount: decimal("contribution_amount", { precision: 18, scale: 8 }).notNull(),
+  contributionAmount: decimal("contribution_amount", { precision: 18, scale: 8 }).notNull(), // Amount in STRK
   frequency: text("frequency").notNull(), // 'weekly', 'monthly', 'bi-weekly'
   maxMembers: integer("max_members").notNull(),
   currentMembers: integer("current_members").default(0),
