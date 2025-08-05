@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ahjoor - Decentralized Savings Circles</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/heroicons/2.0.18/heroicons.min.css">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'inter': ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        'dark-primary': '#0F0F23',
+                        'dark-secondary': '#1A1B3A',
+                        'dark-tertiary': '#2D2D44',
+                        'purple-gradient-start': '#8B5CF6',
+                        'purple-gradient-end': '#A855F7',
+                        'cyan-accent': '#06B6D4',
+                    },
+                    backgroundImage: {
+                        'gradient-purple': 'linear-gradient(135deg, #8B5CF6 0%, #A855F7 100%)',
+                        'gradient-dark': 'linear-gradient(135deg, #1A1B3A 0%, #2D2D44 100%)',
+                        'gradient-glass': 'linear-gradient(135deg, rgba(139, 92, 246, 0.1) 0%, rgba(168, 85, 247, 0.1) 100%)',
+                    },
+                    backdropBlur: {
+                        'xs': '2px',
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'pulse-slow': 'pulse 3s ease-in-out infinite',
+                        'slideInUp': 'slideInUp 0.5s ease-out',
+                        'fadeIn': 'fadeIn 0.3s ease-in',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        },
+                        slideInUp: {
+                            '0%': { transform: 'translateY(20px)', opacity: '0' },
+                            '100%': { transform: 'translateY(0)', opacity: '1' },
+                        },
+                        fadeIn: {
+                            '0%': { opacity: '0' },
+                            '100%': { opacity: '1' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-dark-primary text-slate-100 font-inter min-h-screen">
+    
+    <!-- @COMPONENT: Header -->
+    <header class="border-b border-dark-tertiary bg-dark-secondary/50 backdrop-blur-xl sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Logo -->
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 bg-gradient-purple rounded-xl flex items-center justify-center">
+                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1"></path>
+                        </svg>
+                    </div>
+                    <div>
+                        <h1 class="text-xl font-bold bg-gradient-purple bg-clip-text text-transparent">Ahjoor</h1>
+                        <p class="text-xs text-slate-400">Savings Circles</p>
+                    </div>
+                </div>
+
+                <!-- Navigation -->
+                <nav class="hidden md:flex space-x-8">
+                    <a href="#" class="text-slate-300 hover:text-white transition-colors">Dashboard</a>
+                    <a href="#" class="text-slate-400 hover:text-white transition-colors">My Circles</a>
+                    <a href="#" class="text-slate-400 hover:text-white transition-colors">Explore</a>
+                    <a href="#" class="text-slate-400 hover:text-white transition-colors">Analytics</a>
+                </nav>
+
+                <!-- Wallet Connection -->
+                <div class="flex items-center space-x-4">
+                    <div class="hidden sm:block text-right">
+                        <p class="text-sm text-slate-300" data-bind="user.address">0x742d...35Bc</p>
+                        <p class="text-xs text-slate-400">Balance: <span data-bind="user.balance">2.45 ETH</span></p>
+                    </div>
+                    <button class="bg-gradient-purple hover:scale-105 transition-transform px-4 py-2 rounded-lg font-medium">
+                        Connected
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+    <!-- @END_COMPONENT: Header -->
+
+    <!-- @COMPONENT: MainDashboard -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        
+        <!-- Hero Section -->
+        <div class="mb-12 text-center">
+            <h2 class="text-4xl md:text-5xl font-bold mb-4">
+                Build Wealth
+                <span class="block bg-gradient-purple bg-clip-text text-transparent">Together</span>
+            </h2>
+            <p class="text-xl text-slate-400 max-w-2xl mx-auto mb-8">
+                Join decentralized savings circles and achieve your financial goals with trusted community members.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <button class="bg-gradient-purple hover:scale-105 transition-transform px-8 py-3 rounded-xl font-semibold text-lg">
+                    Create Circle
+                </button>
+                <button class="border border-slate-600 hover:border-slate-500 hover:bg-slate-800/50 transition-all px-8 py-3 rounded-xl font-semibold text-lg">
+                    Browse Circles
+                </button>
+            </div>
+        </div>
+
+        <!-- Stats Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-12">
+            <div class="bg-gradient-glass backdrop-blur-sm border border-slate-700/50 rounded-2xl p-6 hover:border-purple-gradient-start/50 transition-all">
+                <div class="flex items-center justify-between mb-4">
+                    <div class="w-12 h-12 bg-gradient-purple rounded-xl flex items-center justify-center">
+                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path>
+                        </svg>
+                    </div>
+                    <span class="text-green-400 text-sm font-medium">+12%</span>
+                </div>
+                <h3 class="text-2xl font-bold mb-1" data-bind="stats.activeCircles">8</h3>
+                <p class="text-slate-400">Active Circles</p>
+            </div>
+
+            <div class="bg-gradient-glass backdrop-blur-sm border border-slate-700/50 rounded-2xl p-6 hover:border-cyan-500/50 transition-all">
+                <div class="flex items-center justify-between mb-4">
+                    <div class="w-12 h-12 bg-cyan-500 rounded-xl flex items-center justify-center">
+                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1"></path>
+                        </svg>
+                    </div>
+                    <span class="text-green-400 text-sm font-medium">+5.2%</span>
+                </div>
+                <h3 class="text-2xl font-bold mb-1" data-bind="stats.totalSaved">24.8 ETH</h3>
+                <p class="text-slate-400">Total Saved</p>
+            </div>
+
+            <div class="bg-gradient-glass backdrop-blur-sm border border-slate-700/50 rounded-2xl p-6 hover:border-yellow-500/50 transition-all">
+                <div class="flex items-center justify-between mb-4">
+                    <div class="w-12 h-12 bg-yellow-500 rounded-xl flex items-center justify-center">
+                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path>
+                        </svg>
+                    </div>
+                    <span class="text-green-400 text-sm font-medium">↗</span>
+                </div>
+                <h3 class="text-2xl font-bold mb-1" data-bind="stats.nextPayout">3.2 ETH</h3>
+                <p class="text-slate-400">Next Payout</p>
+            </div>
+
+            <div class="bg-gradient-glass backdrop-blur-sm border border-slate-700/50 rounded-2xl p-6 hover:border-emerald-500/50 transition-all">
+                <div class="flex items-center justify-between mb-4">
+                    <div class="w-12 h-12 bg-emerald-500 rounded-xl flex items-center justify-center">
+                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                    </div>
+                    <span class="text-green-400 text-sm font-medium">100%</span>
+                </div>
+                <h3 class="text-2xl font-bold mb-1" data-bind="stats.completedCircles">12</h3>
+                <p class="text-slate-400">Completed</p>
+            </div>
+        </div>
+
+        <!-- My Active Circles -->
+        <div class="mb-12">
+            <div class="flex items-center justify-between mb-6">
+                <h3 class="text-2xl font-bold">My Active Circles</h3>
+                <button class="text-purple-400 hover:text-purple-300 transition-colors font-medium">View All</button>
+            </div>
+
+            <!-- @MAP: activeCircles.map(circle => ( -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <!-- Circle Card 1 -->
+                <div class="bg-gradient-glass backdrop-blur-sm border border-slate-700/50 rounded-2xl p-6 hover:border-purple-gradient-start/50 transition-all animate-slideInUp">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="flex items-center space-x-3">
+                            <!-- Geometric pattern background for "Crypto Innovators Circle" -->
+                            <div class="w-12 h-12 bg-gradient-purple rounded-xl flex items-center justify-center">
+                                <span class="text-white font-bold text-lg">CI</span>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-lg" data-bind="circle.name">Crypto Innovators Circle</h4>
+                                <p class="text-slate-400 text-sm" data-bind="circle.members">8/10 members</p>
+                            </div>
+                        </div>
+                        <div class="text-right">
+                            <p class="text-green-400 font-semibold" data-bind="circle.status">Active</p>
+                            <p class="text-xs text-slate-400">Round 3 of 10</p>
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <div class="flex justify-between text-sm mb-2">
+                            <span class="text-slate-400">Progress</span>
+                            <span class="text-slate-300">30%</span>
+                        </div>
+                        <div class="w-full bg-slate-700 rounded-full h-2">
+                            <div class="bg-gradient-purple h-2 rounded-full transition-all duration-500" style="width: 30%"></div>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-3 gap-4 mb-4">
+                        <div class="text-center">
+                            <p class="text-slate-400 text-xs mb-1">Monthly</p>
+                            <p class="font-semibold" data-bind="circle.contribution">0.5 ETH</p>
+                        </div>
+                        <div class="text-center">
+                            <p class="text-slate-400 text-xs mb-1">Pool Size</p>
+                            <p class="font-semibold" data-bind="circle.poolSize">5.0 ETH</p>
+                        </div>
+                        <div class="text-center">
+                            <p class="text-slate-400 text-xs mb-1">Next Draw</p>
+                            <p class="font-semibold text-cyan-400">5 days</p>
+                        </div>
+                    </div>
+
+                    <div class="flex space-x-3">
+                        <button class="flex-1 bg-purple-gradient-start/20 hover:bg-purple-gradient-start/30 transition-colors border border-purple-gradient-start/50 rounded-lg py-2 text-sm font-medium">
+                            View Details
+                        </button>
+                        <button class="px-4 py-2 bg-slate-700 hover:bg-slate-600 transition-colors rounded-lg text-sm">
+                            Make Payment
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Circle Card 2 -->
+                <div class="bg-gradient-glass backdrop-blur-sm border border-slate-700/50 rounded-2xl p-6 hover:border-cyan-500/50 transition-all animate-slideInUp" style="animation-delay: 0.1s;">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="flex items-center space-x-3">
+                            <div class="w-12 h-12 bg-cyan-500 rounded-xl flex items-center justify-center">
+                                <span class="text-white font-bold text-lg">FS</span>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-lg" data-bind="circle.name">Future Savers</h4>
+                                <p class="text-slate-400 text-sm" data-bind="circle.members">12/12 members</p>
+                            </div>
+                        </div>
+                        <div class="text-right">
+                            <p class="text-yellow-400 font-semibold" data-bind="circle.status">Your Turn!</p>
+                            <p class="text-xs text-slate-400">Round 7 of 12</p>
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <div class="flex justify-between text-sm mb-2">
+                            <span class="text-slate-400">Progress</span>
+                            <span class="text-slate-300">58%</span>
+                        </div>
+                        <div class="w-full bg-slate-700 rounded-full h-2">
+                            <div class="bg-cyan-500 h-2 rounded-full transition-all duration-500" style="width: 58%"></div>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-3 gap-4 mb-4">
+                        <div class="text-center">
+                            <p class="text-slate-400 text-xs mb-1">Weekly</p>
+                            <p class="font-semibold" data-bind="circle.contribution">0.2 ETH</p>
+                        </div>
+                        <div class="text-center">
+                            <p class="text-slate-400 text-xs mb-1">Pool Size</p>
+                            <p class="font-semibold" data-bind="circle.poolSize">2.4 ETH</p>
+                        </div>
+                        <div class="text-center">
+                            <p class="text-slate-400 text-xs mb-1">Payout</p>
+                            <p class="font-semibold text-yellow-400">Tomorrow</p>
+                        </div>
+                    </div>
+
+                    <div class="flex space-x-3">
+                        <button class="flex-1 bg-yellow-500/20 hover:bg-yellow-500/30 transition-colors border border-yellow-500/50 rounded-lg py-2 text-sm font-medium">
+                            Claim Payout
+                        </button>
+                        <button class="px-4 py-2 bg-slate-700 hover:bg-slate-600 transition-colors rounded-lg text-sm">
+                            Details
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <!-- @END_MAP )) -->
+        </div>
+
+        <!-- Quick Actions & Browse Circles -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            
+            <!-- Quick Actions -->
+            <div class="bg-gradient-glass backdrop-blur-sm border border-slate-700/50 rounded-2xl p-6">
+                <h3 class="text-xl font-bold mb-4">Quick Actions</h3>
+                <div class="space-y-3">
+                    <button class="w-full bg-gradient-purple hover:scale-105 transition-transform p-4 rounded-xl text-left">
+                        <div class="flex items-center space-x-3">
+                            <div class="w-10 h-10 bg-white/20 rounded-lg flex items-center justify-center">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path>
+                                </svg>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold">Create New Circle</h4>
+                                <p class="text-sm text-slate-300">Start your savings journey</p>
+                            </div>
+                        </div>
+                    </button>
+
+                    <button class="w-full bg-dark-tertiary hover:bg-slate-700 transition-colors p-4 rounded-xl text-left">
+                        <div class="flex items-center space-x-3">
+                            <div class="w-10 h-10 bg-cyan-500/20 rounded-lg flex items-center justify-center">
+                                <svg class="w-5 h-5 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9v-9m0-9v9"></path>
+                                </svg>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold">Browse Public Circles</h4>
+                                <p class="text-sm text-slate-400">Join existing communities</p>
+                            </div>
+                        </div>
+                    </button>
+
+                    <button class="w-full bg-dark-tertiary hover:bg-slate-700 transition-colors p-4 rounded-xl text-left">
+                        <div class="flex items-center space-x-3">
+                            <div class="w-10 h-10 bg-emerald-500/20 rounded-lg flex items-center justify-center">
+                                <svg class="w-5 h-5 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+                                </svg>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold">View Analytics</h4>
+                                <p class="text-sm text-slate-400">Track your savings progress</p>
+                            </div>
+                        </div>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Trending Circles -->
+            <div class="lg:col-span-2 bg-gradient-glass backdrop-blur-sm border border-slate-700/50 rounded-2xl p-6">
+                <div class="flex items-center justify-between mb-4">
+                    <h3 class="text-xl font-bold">Trending Circles</h3>
+                    <span class="text-sm text-slate-400">Open to join</span>
+                </div>
+
+                <div class="space-y-4">
+                    <!-- @MAP: trendingCircles.map(circle => ( -->
+                    <div class="flex items-center justify-between p-4 bg-dark-tertiary/50 rounded-xl hover:bg-dark-tertiary transition-colors">
+                        <div class="flex items-center space-x-4">
+                            <div class="w-12 h-12 bg-gradient-purple rounded-xl flex items-center justify-center">
+                                <span class="text-white font-bold">DT</span>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold" data-bind="circle.name">DeFi Traders</h4>
+                                <p class="text-sm text-slate-400">Monthly • <span data-bind="circle.members">6/10 members</span></p>
+                            </div>
+                        </div>
+                        <div class="flex items-center space-x-4">
+                            <div class="text-right">
+                                <p class="font-semibold" data-bind="circle.contribution">1.0 ETH</p>
+                                <p class="text-xs text-slate-400">per month</p>
+                            </div>
+                            <button class="bg-gradient-purple hover:scale-105 transition-transform px-4 py-2 rounded-lg text-sm font-medium">
+                                Join
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center justify-between p-4 bg-dark-tertiary/50 rounded-xl hover:bg-dark-tertiary transition-colors">
+                        <div class="flex items-center space-x-4">
+                            <div class="w-12 h-12 bg-cyan-500 rounded-xl flex items-center justify-center">
+                                <span class="text-white font-bold">NB</span>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold" data-bind="circle.name">NFT Builders</h4>
+                                <p class="text-sm text-slate-400">Weekly • <span data-bind="circle.members">4/8 members</span></p>
+                            </div>
+                        </div>
+                        <div class="flex items-center space-x-4">
+                            <div class="text-right">
+                                <p class="font-semibold" data-bind="circle.contribution">0.3 ETH</p>
+                                <p class="text-xs text-slate-400">per week</p>
+                            </div>
+                            <button class="bg-gradient-purple hover:scale-105 transition-transform px-4 py-2 rounded-lg text-sm font-medium">
+                                Join
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center justify-between p-4 bg-dark-tertiary/50 rounded-xl hover:bg-dark-tertiary transition-colors">
+                        <div class="flex items-center space-x-4">
+                            <div class="w-12 h-12 bg-emerald-500 rounded-xl flex items-center justify-center">
+                                <span class="text-white font-bold">SC</span>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold" data-bind="circle.name">Startup Circle</h4>
+                                <p class="text-sm text-slate-400">Bi-weekly • <span data-bind="circle.members">9/12 members</span></p>
+                            </div>
+                        </div>
+                        <div class="flex items-center space-x-4">
+                            <div class="text-right">
+                                <p class="font-semibold" data-bind="circle.contribution">0.7 ETH</p>
+                                <p class="text-xs text-slate-400">bi-weekly</p>
+                            </div>
+                            <button class="bg-gradient-purple hover:scale-105 transition-transform px-4 py-2 rounded-lg text-sm font-medium">
+                                Join
+                            </button>
+                        </div>
+                    </div>
+                    <!-- @END_MAP )) -->
+                </div>
+            </div>
+        </div>
+
+    </main>
+    <!-- @END_COMPONENT: MainDashboard -->
+
+    <!-- @COMPONENT: Footer -->
+    <footer class="bg-dark-secondary/50 border-t border-dark-tertiary mt-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <div class="flex items-center space-x-3 mb-4">
+                        <div class="w-8 h-8 bg-gradient-purple rounded-lg flex items-center justify-center">
+                            <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1"></path>
+                            </svg>
+                        </div>
+                        <span class="text-lg font-bold">Ahjoor</span>
+                    </div>
+                    <p class="text-slate-400 text-sm">Decentralized savings circles for the crypto community.</p>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold mb-4">Platform</h4>
+                    <ul class="space-y-2 text-sm text-slate-400">
+                        <li><a href="#" class="hover:text-white transition-colors">How it Works</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Security</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Smart Contracts</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold mb-4">Community</h4>
+                    <ul class="space-y-2 text-sm text-slate-400">
+                        <li><a href="#" class="hover:text-white transition-colors">Discord</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Twitter</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Telegram</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold mb-4">Support</h4>
+                    <ul class="space-y-2 text-sm text-slate-400">
+                        <li><a href="#" class="hover:text-white transition-colors">Documentation</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Help Center</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Contact</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-dark-tertiary mt-8 pt-8 flex flex-col sm:flex-row justify-between items-center">
+                <p class="text-slate-400 text-sm">© 2024 Ahjoor. All rights reserved.</p>
+                <div class="flex space-x-6 mt-4 sm:mt-0">
+                    <a href="#" class="text-slate-400 hover:text-white transition-colors text-sm">Privacy</a>
+                    <a href="#" class="text-slate-400 hover:text-white transition-colors text-sm">Terms</a>
+                    <a href="#" class="text-slate-400 hover:text-white transition-colors text-sm">Audit</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <!-- @END_COMPONENT: Footer -->
+
+    <script>
+        // TODO: Implement Web3 wallet connection functionality
+        // TODO: Implement smart contract interactions for circle management
+        // TODO: Add real-time updates for circle status and payments
+        // TODO: Implement notification system for important events
+        
+        (function() {
+            // Simple animation triggers
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('animate-fadeIn');
+                    }
+                });
+            }, observerOptions);
+
+            // Observe all cards for entrance animations
+            document.querySelectorAll('.bg-gradient-glass').forEach(card => {
+                observer.observe(card);
+            });
+
+            // Mock real-time updates for demo purposes
+            function updateStats() {
+                // This would be replaced with actual blockchain data
+                const elements = document.querySelectorAll('[data-bind]');
+                // TODO: Replace with real Web3 data fetching
+            }
+
+            // Initialize mock updates every 30 seconds
+            setInterval(updateStats, 30000);
+        })();
+    </script>
+</body>
+</html>
