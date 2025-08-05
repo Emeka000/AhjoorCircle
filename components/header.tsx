@@ -42,7 +42,7 @@ export function Header() {
             <Link href="/" className="text-muted-foreground hover:text-foreground transition-colors">
               Explore
             </Link>
-            <Link href="/" className="text-muted-foreground hover:text-foreground transition-colors">
+            <Link href="/analytics" className="text-muted-foreground hover:text-foreground transition-colors">
               Analytics
             </Link>
           </nav>
